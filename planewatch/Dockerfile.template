@@ -1,9 +1,9 @@
-FROM golang:1.26.5-trixie AS buildstep
+FROM golang:1.27.5-trixie AS buildstep
 LABEL maintainer="https://github.com/ketilmo"
 
 # specify plane.watch pw-feeder version
 # renovate: datasource=github-tags depName=plane-watch/pw-feeder versioning=loose
-ARG PLANEWATCH_VERSION=v0.0.10
+ARG PLANEWATCH_VERSION=v0.0.11
 
 # specify mlat-client version
 # renovate: datasource=github-tags depName=mutability/mlat-client versioning=loose
@@ -32,7 +32,7 @@ RUN git clone --branch "$MLAT_CLIENT_VERSION" https://github.com/mutability/mlat
     /usr/local/share/mlat-client/venv/bin/pip install --no-cache-dir setuptools pyasyncore && \
     /usr/local/share/mlat-client/venv/bin/pip install --no-cache-dir --no-build-isolation .
 
-FROM debian:trixie-slim AS release
+FROM debian:13.8-slim AS release
 
 ENV LAT=
 ENV LON=
